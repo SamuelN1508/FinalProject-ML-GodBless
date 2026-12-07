@@ -34,7 +34,7 @@ Dataset mentah (151.455 baris)
 ## Dataset
 
 - **Sumber:** aijobs.net (https://aijobs.net/salaries/), lisensi CC0. Salinannya juga ada di Kaggle (unggahan Debayan Bandyopadhyay).
-- **Ukuran:** 151.445 baris mentah. Setelah 79.532 baris duplikat dihapus, tersisa 71.913 baris. File bersihnya ada di `Proposal/ai_jobs_salaries_clean.csv` (17 kolom).
+- **Ukuran:** 151.445 baris mentah. Setelah 79.532 baris duplikat dihapus, tersisa 71.913 baris. File bersihnya ada di `ai_jobs_salaries_clean.csv` (17 kolom).
 - **Target:** `salary_in_usd`, rentang $15.000 sampai $800.000, rata-rata $151.161, median $138.750, skewness 1,48 (miring ke kanan).
 
 ## Fitur yang dipakai model
@@ -78,12 +78,11 @@ HistGradientBoosting paling baik dan disimpan sebagai `model.pkl`, namun selisih
 
 ```text
 app.py                          aplikasi Streamlit
-train_model.py                  latih tiga model, tampilkan perbandingan, simpan model.pkl
+train_model.py                  latih & tuning model, tampilkan perbandingan, simpan model.pkl
 model.pkl                       model terbaik (pre-processing + HistGradientBoosting)
+analisis_dataset.ipynb          notebook EDA
+ai_jobs_salaries_clean.csv      dataset bersih (71.913 baris)
 requirements.txt                daftar library
-Proposal/
-  analisis_dataset.ipynb        notebook EDA
-  ai_jobs_salaries_clean.csv    dataset bersih (71.913 baris)
 DatasetDanCode/
   salaries.csv                  dataset mentah dari aijobs.net
   README.md                     dokumentasi asli dataset
@@ -108,7 +107,7 @@ streamlit run app.py
  
 Aplikasi terbuka di `http://localhost:8501`. `model.pkl` sudah ada di repo, jadi tidak perlu training ulang.
  
-Jika ingin melatih ulang dan melihat tabel perbandingan model di terminal (dibutuhkan `Proposal/ai_jobs_salaries_clean.csv`):
+Jika ingin melatih ulang dan melihat tabel perbandingan model di terminal:
  
 ```bash
 python train_model.py
@@ -117,7 +116,7 @@ python train_model.py
 Untuk membuka notebook EDA:
  
 ```bash
-jupyter notebook Proposal/analisis_dataset.ipynb
+jupyter notebook analisis_dataset.ipynb
 ```
  
 ---

@@ -18,5 +18,10 @@ env/
 Thumbs.db
 ~$*.docx
 
+# Proposal, laporan, & output grafik lokal (tidak perlu di-push ke GitHub)
+Proposal/
+TemplateLaporan/
+images/
+
 # Large duplicate raw JSON dataset (CSV version is tracked)
 DatasetDanCode/salaries.json
