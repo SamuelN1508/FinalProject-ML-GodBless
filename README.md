@@ -77,20 +77,17 @@ HistGradientBoosting paling baik dan disimpan sebagai `model.pkl`, namun selisih
 ## Struktur Folder
 
 ```text
-app.py                      aplikasi Streamlit
-train_model.py              latih tiga model, tampilkan perbandingan, simpan model.pkl
-model.pkl                   model terbaik (pre-processing + HistGradientBoosting)
-requirements.txt            daftar library
+app.py                          aplikasi Streamlit
+train_model.py                  latih tiga model, tampilkan perbandingan, simpan model.pkl
+model.pkl                       model terbaik (pre-processing + HistGradientBoosting)
+requirements.txt                daftar library
 Proposal/
-  Proposal Final Project.pdf
-  analisis_dataset.ipynb    notebook EDA
-  ai_jobs_salaries_clean.csv  dataset bersih (71.913 baris)
+  analisis_dataset.ipynb        notebook EDA
+  ai_jobs_salaries_clean.csv    dataset bersih (71.913 baris)
 DatasetDanCode/
-  salaries.csv              dataset mentah dari aijobs.net
-  README.md                 dokumentasi asli dataset
-  LICENSE                   lisensi CC0 1.0
-TemplateLaporan/
-  TEMPLATE_LAPORAN_AKHIR_PROJECT_-_ML.docx
+  salaries.csv                  dataset mentah dari aijobs.net
+  README.md                     dokumentasi asli dataset
+  LICENSE                       lisensi CC0 1.0
 ```
 
 ## Cara Menjalankan
