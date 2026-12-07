@@ -12,7 +12,7 @@ Semester Gasal 2026/2027
 | 71231050 | Samuel Natanael | Alur pre-processing, pelatihan dan perbandingan model, aplikasi Streamlit, pengelolaan GitHub |
 | 71241154 | Indira Mai Narwastu | Penyiapan dataset, feature engineering, evaluasi metrik, visualisasi data |
 
-## 2. Deskripsi Proyek
+## Deskripsi Proyek
 
 Gaji di bidang data dan AI sangat bervariasi, tergantung pengalaman, lokasi perusahaan, ukuran perusahaan, dan pola kerja (on-site, hybrid, remote). Project ini membuat model regresi untuk memperkirakan gaji tahunan dalam USD (`salary_in_usd`) dari profil pekerjaan, lalu memasangnya di aplikasi web sederhana yang dibuat dengan **Streamlit**.
 
