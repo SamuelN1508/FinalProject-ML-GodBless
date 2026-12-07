@@ -4,11 +4,6 @@ Final Project Machine Learning (IT6043), Kelompok GodBless
 Informatika, Fakultas Teknologi Informasi, UKDW Yogyakarta
 Semester Gasal 2026/2027
 
-[![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/scikit--learn-Regression_Pipeline-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![Pandas](https://img.shields.io/badge/Pandas-EDA_%26_Preprocessing-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Interactive_Web_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-
 ## Anggota Kelompok
 
 | NIM | Nama Lengkap | Bagian yang dikerjakan |
