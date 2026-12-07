@@ -108,7 +108,7 @@ streamlit run app.py
  
 Aplikasi terbuka di `http://localhost:8501`. `model.pkl` sudah ada di repo, jadi tidak perlu training ulang.
  
-Kalau ingin melatih ulang dan melihat tabel perbandingan model di terminal (butuh `Proposal/ai_jobs_salaries_clean.csv`):
+Jika ingin melatih ulang dan melihat tabel perbandingan model di terminal (dibutuhkan `Proposal/ai_jobs_salaries_clean.csv`):
  
 ```bash
 python train_model.py
