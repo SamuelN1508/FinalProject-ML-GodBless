@@ -21,12 +21,12 @@ Aplikasinya bisa digunakan oleh pencari kerja sebagai gambaran kisaran gaji, dan
 ## Alur Kerja
 
 ```
-Dataset mentah (151.455 baris)
+Dataset mentah (151.445 baris)
     - hapus duplikat dan kolom yang bocor ke target (71.913 baris)
     - tambah fitur baru: is_us_company, same_country
     - ubah target: log1p(salary_in_usd)
     - pre-processing (ordinal, one-hot, scaling)
-    - latih dan bandingkan 3 model: Ridge, Random Forest, HistGradientBoosting
+    - latih dan bandingkan 4 model: Ridge, Random Forest, HistGradientBoosting, Baseline Median dengan tuning RandomizedSearchCV
     - simpan model terbaik ke model.pkl
     - dipakai oleh aplikasi Streamlit (app.py)
 ```
@@ -53,18 +53,20 @@ Dataset mentah (151.455 baris)
 | `same_country` | Biner (baru) | StandardScaler | 1 jika negara perusahaan sama dengan negara karyawan |
 
 Kolom `salary`, `salary_currency`, dan `salary_outlier_flag` dibuang sebelum training.
-`salary_in_usd` didapat langsung dari konversi `salary`, jadi kalau kolom itu tidak ikut dipakai, model seolah-olah sudah tahu jawabannya (data leakage). 
+`salary_in_usd` didapat langsung dari konversi `salary`, jadi jika kolom tersebut ikut dipakai, model seolah-olah sudah tahu jawabannya (data leakage). 
 
 ## Hasil
 
 Data dibagi 80:20 dengan `random_state=42`, yaitu 57.530 baris untuk latih dan 14.383 baris untuk uji. Target dilatih dalam bentuk `log1p`, lalu hasil prediksi dikembalikan ke USD (`expm1`) sebelum MAE dan RMSE dihitung.
 
-| Model | R² (skala log) | MAE (USD) | RMSE (USD) |
-|:---|:---:|:---:|:---:|
-| Ridge Regression (`alpha=10`) | 0,4006 | 46.382 | 67.013 |
-| Random Forest (`n_estimators=100`, `max_depth=16`) | 0,3855 | 47.073 | 67.651 |
-| HistGradientBoosting | **0,4134** | **46.094** | **66.524** |
+| Model | CV R² (log) | Test R² (log) | Test R² (USD) | MAE (USD) | RMSE (USD) |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Dummy (median) | -0,0066 | -0,0064 | -0,0259 | 57.686 | 78.796 |
+| Ridge (alpha=5) | 0,3978 | 0,4006 | 0,2583 | 46.384 | 67.001 |
+| Random Forest (n_estimators=60, max_depth=16, min_samples_leaf=10) | 0,3753 | 0,3820 | 0,2407 | 47.149 | 67.790 |
+| HistGradientBoosting (learning_rate=0,08, max_iter=300, max_depth=8, min_samples_leaf=20) | **0,4089** | **0,4118** | **0,2667** | **46.150** | **66.621** |
 
+Model terbaik mengurangi MAE sekitar 20% dibanding baseline median.
 HistGradientBoosting paling baik dan disimpan sebagai `model.pkl`, namun selisihnya dengan Ridge kecil.
 
 ## Keterbatasan
@@ -105,7 +107,9 @@ Jalankan aplikasi:
 streamlit run app.py
 ```
  
-Aplikasi terbuka di `http://localhost:8501`. `model.pkl` sudah ada di repo, jadi tidak perlu training ulang.
+Aplikasi terbuka di `http://localhost:8501`. `model.pkl` sudah ada di repositori, jadi tidak perlu training ulang.
+
+Training ulang memakan waktu lama (tuning, kira-kira belasan menit) dan menyimpan grafik ke folder images/
  
 Jika ingin melatih ulang dan melihat tabel perbandingan model di terminal:
  
