@@ -1,151 +1,133 @@
-<div align="center">
-
 # Prediksi Gaji Tahunan Profesional Data, AI, dan Teknologi
-### Final Project — Machine Learning (IT6043) · Kelompok GodBless
+
+Final Project Machine Learning (IT6043), Kelompok GodBless
+Informatika, Fakultas Teknologi Informasi, UKDW Yogyakarta
+Semester Gasal 2026/2027
 
 [![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-Regression_Pipeline-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-EDA_%26_Preprocessing-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Interactive_Web_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 
-**Program Studi Informatika — Fakultas Teknologi Informasi**  
-**Universitas Kristen Duta Wacana (UKDW), Yogyakarta**  
-*Semester Gasal 2026/2027*
+## Anggota Kelompok
 
----
+| NIM | Nama Lengkap | Bagian yang dikerjakan |
+|:---:|:---|:---|
+| 71231042 | Revaldo Fransisco Hohary | EDA, statistik deskriptif, laporan |
+| 71231050 | Samuel Natanael | Alur pre-processing, pelatihan dan perbandingan model, aplikasi Streamlit, pengelolaan GitHub |
+| 71241154 | Indira Mai Narwastu | Penyiapan dataset, feature engineering, evaluasi metrik, visualisasi data |
 
-</div>
+## 2. Deskripsi Proyek
 
-## 1. Identitas Kelompok (GodBless)
+Gaji di bidang data dan AI sangat bervariasi, tergantung pengalaman, lokasi perusahaan, ukuran perusahaan, dan pola kerja (on-site, hybrid, remote). Project ini membuat model regresi untuk memperkirakan gaji tahunan dalam USD (`salary_in_usd`) dari profil pekerjaan, lalu memasangnya di aplikasi web sederhana yang dibuat dengan **Streamlit**.
 
-| No | NIM | Nama Lengkap | Peran & Kontribusi Utama |
-|:---:|:---:|:---|:---|
-| 1 | **71231042** | **Revaldo Fransisco Hohary** | Eksplorasi Data (EDA), analisis statistik deskriptif, dan penyusunan dokumen laporan |
-| 2 | **71231050** | **Samuel Natanael** | Perancangan pipeline pre-processing, pelatihan & komparasi model ML, pengembangan GUI Streamlit, serta manajemen repositori GitHub |
-| 3 | **71241154** | **Indira Mai Narwastu** | Kurasi dataset, *feature engineering*, evaluasi metrik regresi, dan visualisasi data |
+Aplikasinya bisa digunakan oleh pencari kerja sebagai gambaran kisaran gaji, dan oleh HR sebagai pembanding saat menyusun standar gaji. Hasilnya berupa perkiraan, bukan angka pasti.
 
----
+## Alur Kerja
 
-## 2. Deskripsi Proyek & Latar Belakang
-
-Pertumbuhan pesat industri *Data Science*, *Artificial Intelligence* (AI), dan *Machine Learning* secara global menciptakan variasi kompensasi yang sangat lebar berdasarkan tingkat pengalaman, lokasi geografis perusahaan, ukuran organisasi, serta skema kerja (*On-site*, *Hybrid*, *Remote*).
-
-Proyek akhir ini bertujuan untuk membangun **sistem prediksi gaji tahunan dalam satuan USD (`salary_in_usd`)** menggunakan pendekatan *Supervised Machine Learning* (Regresi) yang terintegrasi dengan antarmuka web interaktif berbasis **Streamlit**.
-
-### Manfaat Sistem
-- **Bagi Pencari Kerja & Profesional Teknologi:** Memberikan acuan estimasi kompensasi yang objektif saat bernegosiasi gaji berdasarkan profil pekerjaan dan lokasi perusahaan.
-- **Bagi Perekrut & HR (*Talent Acquisition*):** Membantu penyusunan standar remunerasi (*salary benchmarking*) yang kompetitif di pasar global maupun regional.
-
----
-
-## 3. Arsitektur Sistem & Alur Pemrosesan (ML Pipeline)
-
-```mermaid
-flowchart LR
-    A["Dataset Global AI/ML Salaries<br/>(71.913 Observasi Bersih)"] --> B["Data Cleaning & Leakage Prevention<br/>(Drop salary, currency, outlier_flag)"]
-    B --> C["Feature Engineering<br/>(is_us_company, same_country)"]
-    C --> D["Target Transformation<br/>y = log1p(salary_in_usd)"]
-    D --> E["ColumnTransformer Pipeline<br/>Ordinal + OneHot + StandardScaler"]
-    E --> F["Komparasi Model Regresi<br/>Ridge vs Random Forest vs HistGBM"]
-    F --> G["Model Terbaik (model.pkl)<br/>HistGradientBoostingRegressor"]
-    G --> H["Aplikasi Client Streamlit<br/>(app.py / prediksiGaji.py)"]
+```
+Dataset mentah (151.455 baris)
+    - hapus duplikat dan kolom yang bocor ke target (71.913 baris)
+    - tambah fitur baru: is_us_company, same_country
+    - ubah target: log1p(salary_in_usd)
+    - pre-processing (ordinal, one-hot, scaling)
+    - latih dan bandingkan 3 model: Ridge, Random Forest, HistGradientBoosting
+    - simpan model terbaik ke model.pkl
+    - dipakai oleh aplikasi Streamlit (app.py)
 ```
 
----
+## Dataset
 
-## 4. Dataset & Karakteristik Fitur
+- **Sumber:** aijobs.net (https://aijobs.net/salaries/), lisensi CC0. Salinannya juga ada di Kaggle (unggahan Debayan Bandyopadhyay).
+- **Ukuran:** 151.445 baris mentah. Setelah 79.532 baris duplikat dihapus, tersisa 71.913 baris. File bersihnya ada di `Proposal/ai_jobs_salaries_clean.csv` (17 kolom).
+- **Target:** `salary_in_usd`, rentang $15.000 sampai $800.000, rata-rata $151.161, median $138.750, skewness 1,48 (miring ke kanan).
 
-- **Sumber Dataset:** [aijobs.net Global AI, ML, Data Science Salary Index](https://aijobs.net/salaries/) (Lisensi CC0 Public Domain).
-- **Volume Data Bersih:** **71.913 baris observasi unik** dan **17 kolom** pada `Proposal/ai_jobs_salaries_clean.csv` (0 duplikat).
-- **Variabel Target:** `salary_in_usd` (Kontinu, rentang \$15.000 – \$800.000, *Mean* = \$150.299, *Median* = \$142.200, *Skewness* = `1.48`).
+## Fitur yang dipakai model
 
-### Fitur Input Model & *Feature Engineering*
-| Nama Fitur | Tipe | Penanganan Pre-processing | Deskripsi |
+| Fitur | Tipe | Perlakuan | Keterangan |
 |:---|:---:|:---|:---|
-| `work_year` | Numerik | `StandardScaler` | Tahun pencatatan gaji (`2020` – `2025`) |
-| `experience_level` | Ordinal | `OrdinalEncoder` (`EN < MI < SE < EX`) | Tingkat senioritas: Entry (`EN`), Mid (`MI`), Senior (`SE`), Executive (`EX`) |
-| `company_size` | Ordinal | `OrdinalEncoder` (`S < M < L`) | Ukuran perusahaan: Kecil (`S`), Menengah (`M`), Besar (`L`) |
-| `employment_type` | Kategorikal | `OneHotEncoder` | Jenis kontrak: Full-time (`FT`), Part-time (`PT`), Contract (`CT`), Freelance (`FL`) |
-| `job_title` | Kategorikal | `OneHotEncoder` (`min_frequency=20`) | Jabatan spesifik (`Data Scientist`, `ML Engineer`, `AI Engineer`, dll.) |
-| `employee_residence` | Kategorikal | `OneHotEncoder` (`min_frequency=20`) | Kode ISO negara domisili pekerja |
-| `company_location` | Kategorikal | `OneHotEncoder` (`min_frequency=20`) | Kode ISO negara lokasi perusahaan |
-| `remote_ratio` | Numerik | `StandardScaler` | Rasio kerja jarak jauh (`0` = On-site, `50` = Hybrid, `100` = Remote) |
-| `is_us_company` | Biner (Turunan) | `StandardScaler` | Bernilai `1` jika perusahaan berlokasi di Amerika Serikat (`US`), `0` jika bukan |
-| `same_country` | Biner (Turunan) | `StandardScaler` | Bernilai `1` jika lokasi perusahaan sama dengan domisili pekerja |
+| `work_year` | Numerik | StandardScaler | Tahun gaji dicatat (2020 sampai 2025) |
+| `experience_level` | Ordinal | OrdinalEncoder (EN < MI < SE < EX) | Entry, Mid, Senior, Executive |
+| `company_size` | Ordinal | OrdinalEncoder (S < M < L) | Kecil, menengah, besar |
+| `employment_type` | Kategori | OneHotEncoder | Full-time, part-time, contract, freelance |
+| `job_title` | Kategori | OneHotEncoder (`min_frequency=20`) | Judul pekerjaan |
+| `employee_residence` | Kategori | OneHotEncoder (`min_frequency=20`) | Negara tempat tinggal karyawan |
+| `company_location` | Kategori | OneHotEncoder (`min_frequency=20`) | Negara lokasi perusahaan |
+| `remote_ratio` | Numerik | StandardScaler | 0 = on-site, 50 = hybrid, 100 = remote |
+| `is_us_company` | Biner (baru) | StandardScaler | 1 jika perusahaan ada di Amerika Serikat |
+| `same_country` | Biner (baru) | StandardScaler | 1 jika negara perusahaan sama dengan negara karyawan |
 
-> **Pencegahan *Data Leakage*:** Kolom `salary`, `salary_currency`, dan `salary_outlier_flag` dihapus sebelum pelatihan karena memiliki hubungan deterministik langsung dengan target `salary_in_usd`.
+Kolom `salary`, `salary_currency`, dan `salary_outlier_flag` dibuang sebelum training.
+`salary_in_usd` didapat langsung dari konversi `salary`, jadi kalau kolom itu tidak ikut dipakai, model seolah-olah sudah tahu jawabannya (data leakage). 
 
----
+## Hasil
 
-## 5. Hasil Eksperimen & Komparasi Model Regresi
+Data dibagi 80:20 dengan `random_state=42`, yaitu 57.530 baris untuk latih dan 14.383 baris untuk uji. Target dilatih dalam bentuk `log1p`, lalu hasil prediksi dikembalikan ke USD (`expm1`) sebelum MAE dan RMSE dihitung.
 
-Seluruh model dievaluasi menggunakan skema pembagian **80% Data Latih (57.530 baris)** dan **20% Data Uji (14.383 baris)** (`random_state=42`) dengan transformasi target $\log(1 + y)$:
+| Model | R² (skala log) | MAE (USD) | RMSE (USD) |
+|:---|:---:|:---:|:---:|
+| Ridge Regression (`alpha=10`) | 0,4006 | 46.382 | 67.013 |
+| Random Forest (`n_estimators=100`, `max_depth=16`) | 0,3855 | 47.073 | 67.651 |
+| HistGradientBoosting | **0,4134** | **46.094** | **66.524** |
 
-| No | Algoritma Regresi | $R^2$ Score (Log Space) | MAE (USD) | RMSE (USD) | Keterangan |
-|:---:|:---|:---:|:---:|:---:|:---|
-| 1 | **Ridge Regression** (`alpha=10.0`) | `0.4006` | \$46,381.58 | \$67,013.49 | Baseline linear dengan regularisasi $L_2$ |
-| 2 | **Random Forest Regressor** (`n_estimators=100, max_depth=16`) | `0.3855` | \$47,073.02 | \$67,651.34 | Ensemble bagging pohon keputusan |
-| 3 | **Gradient Boosting (`HistGradientBoostingRegressor`)** | **`0.4134`** | **\$46,094.36** | **\$66,523.78** | **Model Terbaik** (Disimpan ke `model.pkl`) |
+HistGradientBoosting paling baik dan disimpan sebagai `model.pkl`, namun selisihnya dengan Ridge kecil.
 
----
+## Keterbatasan
 
-## 6. Struktur Direktori Repositori
+- R² di atas dihitung pada skala log. Jika dihitung di skala USD, nilainya sekitar 0,27. Model menangkap sebagian pola, namun masih jauh dari akurat.
+- Data tidak seimbang: 83,6% perusahaan ada di US, 91,7% baris berasal dari 2024 sampai 2025, 97,5% perusahaan berukuran M, dan 99% kontrak full-time. Perkiraan untuk profil di luar kelompok itu kurang bisa diandalkan. Misalnya Indonesia, yang hanya memiliki 5 baris.
+- Pilihan "Other" di aplikasi tidak ada di data latih, sehingga hasilnya tidak memiliki makna.
+- Tidak ada fitur seperti skill atau industri, padahal keduanya jelas memengaruhi gaji.
+
+## Struktur Folder
 
 ```text
-├── app.py                                   # Aplikasi Web Interaktif (Streamlit GUI) di root
-├── train_model.py                           # Skrip pelatihan, evaluasi 3 model, dan ekspor model.pkl
-├── model.pkl                                # Pipeline model terbaik (ColumnTransformer + HistGBM)
-├── requirements.txt                         # Daftar dependensi pustaka Python
-├── README.md                                # Dokumentasi utama repositori GitHub
-├── .gitignore                               # Konfigurasi berkas yang diabaikan Git
-├── Proposal/
-│   ├── Proposal Final Project.pdf           # Dokumen Proposal Final Project Kelompok GodBless
-│   ├── analisis_dataset.ipynb               # Jupyter Notebook Eksplorasi Data (EDA) & Visualisasi
-│   ├── ai_jobs_salaries_clean.csv           # Dataset bersih hasil kurasi (71.913 baris x 17 kolom)
-│   └── prediksiGaji.py                      # Skrip aplikasi Streamlit pada direktori Proposal
-├── DatasetDanCode/
-│   ├── salaries.csv                         # Dataset mentah aijobs.net (2020-2025)
-│   ├── README.md                            # Dokumentasi asli sumber dataset aijobs.net
-│   └── LICENSE                              # Lisensi CC0 1.0 Public Domain
-└── TemplateLaporan/
-    └── TEMPLATE_LAPORAN_AKHIR_PROJECT_-_ML.docx
+app.py                      aplikasi Streamlit
+train_model.py              latih tiga model, tampilkan perbandingan, simpan model.pkl
+model.pkl                   model terbaik (pre-processing + HistGradientBoosting)
+requirements.txt            daftar library
+Proposal/
+  Proposal Final Project.pdf
+  analisis_dataset.ipynb    notebook EDA
+  ai_jobs_salaries_clean.csv  dataset bersih (71.913 baris)
+DatasetDanCode/
+  salaries.csv              dataset mentah dari aijobs.net
+  README.md                 dokumentasi asli dataset
+  LICENSE                   lisensi CC0 1.0
+TemplateLaporan/
+  TEMPLATE_LAPORAN_AKHIR_PROJECT_-_ML.docx
 ```
 
----
-
-## 7. Panduan Instalasi & Cara Menjalankan
-
-### 1. Clone Repositori
+## Cara Menjalankan
+ 
+Butuh Python 3.9 atau lebih baru.
+ 
 ```bash
 git clone https://github.com/SamuelN1508/FinalProject-ML-GodBless.git
 cd FinalProject-ML-GodBless
-```
-
-### 2. Instalasi Dependensi
-Pastikan Python 3.9+ telah terpasang, lalu instal seluruh pustaka yang dibutuhkan:
-```bash
 pip install -r requirements.txt
 ```
-
-### 3. Melatih Ulang Model (Opsional)
-Berkas `model.pkl` sudah disertakan di dalam repositori. Jika ingin menjalankan ulang pelatihan dan melihat tabel perbandingan metrik di terminal:
-```bash
-python train_model.py
-```
-
-### 4. Menjalankan Aplikasi Web Prediksi Gaji (Streamlit)
+ 
+Jalankan aplikasi:
+ 
 ```bash
 streamlit run app.py
 ```
-*(Aplikasi akan otomatis terbuka di browser pada alamat `http://localhost:8501`)*
-
-### 5. Membuka Notebook Eksplorasi Data (EDA)
+ 
+Aplikasi terbuka di `http://localhost:8501`. `model.pkl` sudah ada di repo, jadi tidak perlu training ulang.
+ 
+Kalau ingin melatih ulang dan melihat tabel perbandingan model di terminal (butuh `Proposal/ai_jobs_salaries_clean.csv`):
+ 
+```bash
+python train_model.py
+```
+ 
+Untuk membuka notebook EDA:
+ 
 ```bash
 jupyter notebook Proposal/analisis_dataset.ipynb
 ```
-
+ 
 ---
 
-<div align="center">
-<sub>Final Project IT6043 Machine Learning — Kelompok GodBless · FTI UKDW 2026</sub>
-</div>
+Final Project IT6043 Machine Learning, Kelompok GodBless, FTI UKDW 2026
