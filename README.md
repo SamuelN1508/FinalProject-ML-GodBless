@@ -8,9 +8,9 @@ Semester Gasal 2026/2027
 
 | NIM | Nama Lengkap | Bagian yang dikerjakan |
 |:---:|:---|:---|
-| 71231042 | Revaldo Fransisco Hohary | EDA, statistik deskriptif, laporan |
-| 71231050 | Samuel Natanael | Alur pre-processing, pelatihan dan perbandingan model, aplikasi Streamlit, pengelolaan GitHub |
-| 71241154 | Indira Mai Narwastu | Penyiapan dataset, feature engineering, evaluasi metrik, visualisasi data |
+| 71231042 | Revaldo Fransisco Hohary | EDA, statistik deskriptif, perumusan kebutuhan sistem, dan penyusunan laporan akhir |
+| 71231050 | Samuel Natanael | Alur pre-processing, pelatihan dan perbandingan 4 model regresi, aplikasi Streamlit (app.py), pengelolaan repositori GitHub |
+| 71241154 | Indira Mai Narwastu | Pembersihan dan penyiapan dataset, feature engineering, evaluasi metrik performa model, pembuatan grafik visualisasi data |
 
 ## Deskripsi Proyek
 
@@ -34,7 +34,7 @@ Dataset mentah (151.445 baris)
 ## Dataset
 
 - **Sumber:** aijobs.net (https://aijobs.net/salaries/), lisensi CC0. Salinannya juga ada di Kaggle (unggahan Debayan Bandyopadhyay).
-**Ukuran:** 151.445 baris mentah (11 kolom). Setelah 79.532 baris duplikat dihapus dan ditambah 6 kolom keterangan baru, tersisa 71.913 baris. File bersihnya ada di `ai_jobs_salaries_clean.csv` (17 kolom).
+**Ukuran:** 151.445 baris mentah. Setelah 79.532 baris duplikat dihapus, tersisa 71.913 baris. File bersihnya ada di `ai_jobs_salaries_clean.csv` (17 kolom: 11 kolom asli ditambah 6 kolom bantu untuk analisis EDA, yaitu `experience_level_label`, `employment_type_label`, `work_mode`, `salary_outlier_flag`, `role_family`, `isco_group_hint`).
 - **Target:** `salary_in_usd`, rentang $15.000 sampai $800.000, rata-rata $151.161, median $138.750, skewness 1,48 (miring ke kanan).
 
 ## Fitur yang dipakai model
@@ -94,7 +94,7 @@ DatasetDanCode/
 
 ## Cara Menjalankan
  
-Butuh Python 3.9 atau lebih baru.
+Butuh Python 3.10 atau lebih baru.
  
 ```bash
 git clone https://github.com/SamuelN1508/FinalProject-ML-GodBless.git
@@ -112,7 +112,7 @@ Aplikasi terbuka di `http://localhost:8501`. `model.pkl` sudah ada di repositori
 
 Training ulang memakan waktu lama (tuning, kira-kira belasan menit) dan menyimpan grafik ke folder images/
  
-Jika ingin melatih ulang dan melihat tabel perbandingan model di terminal:
+Jika ingin melatih ulang dan melihat tabel perbandingan model di terminal (model.pkl dibuat dengan scikit-learn 1.7.0, sesuai requirements.txt):
  
 ```bash
 python train_model.py
@@ -126,4 +126,4 @@ jupyter notebook analisis_dataset.ipynb
  
 ---
 
-Final Project IT6043 Machine Learning, Kelompok GodBless, FTI UKDW 2026
+Final Project Machine Learning | Kelompok GodBless, FTI UKDW 2026
