@@ -167,7 +167,7 @@ if kirim:
             <div class="hasil">
                 <p class="ket">Estimasi gaji per tahun</p>
                 <div class="angka">${tahunan:,.0f}</div>
-                <p class="ket">sekitar ${tahunan / 12:,.0f} per bulan &middot; Rentang wajar (&plusmn; MAE): ${batas_bawah:,.0f} &ndash; ${batas_atas:,.0f}/tahun</p>
+                <p class="ket">sekitar ${tahunan / 12:,.0f} per bulan | Rentang wajar (&plusmn; MAE): ${batas_bawah:,.0f} - ${batas_atas:,.0f}/tahun</p>
             </div>
             """,
             unsafe_allow_html=True,
