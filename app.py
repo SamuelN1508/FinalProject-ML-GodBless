@@ -180,4 +180,4 @@ if kirim:
             st.dataframe(data, hide_index=True)
 
 st.divider()
-st.caption("IT6043 Machine Learning · Kelompok GodBless · UKDW")
+st.caption("Machine Learning - Kelompok GodBless")
