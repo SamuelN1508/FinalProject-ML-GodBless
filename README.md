@@ -1,7 +1,7 @@
 # Prediksi Gaji Tahunan Profesional Data, AI, dan Teknologi
 
-Final Project Machine Learning (IT6043), Kelompok GodBless
-Informatika, Fakultas Teknologi Informasi, UKDW Yogyakarta
+Final Project Machine Learning (IT6043) - Kelompok GodBless
+Informatika - Fakultas Teknologi Informasi | UKDW Yogyakarta
 Semester Gasal 2026/2027
 
 ## Anggota Kelompok
