@@ -260,7 +260,7 @@ def main():
             "rmse_usd": round(rmse_s, 2),
         })
 
-    # Simpan ringkasan metrik JSON untuk referensi laporan
+    # Simpan ringkasan metrik (hasil tiap model dan per tingkat pengalaman) ke images/metrics_summary.json
     metrics_json = {
         "best_model": best_name,
         "models": results,

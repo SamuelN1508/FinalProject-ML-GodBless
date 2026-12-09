@@ -35,19 +35,18 @@ EMPLOYMENT = {
 COMPANY_SIZE = {"Kecil (S)": "S", "Menengah (M)": "M", "Besar (L)": "L"}
 REMOTE = {"On-site (0%)": 0, "Hybrid (50%)": 50, "Remote penuh (100%)": 100}
 
-# Daftar singkat agar dropdown mudah dipakai. Ganti dengan nilai unik dari
-# dataset (df["job_title"].unique(), dst.) jika ingin daftar lengkap.
+# Daftar pilihan ditulis manual, hanya berisi nilai yang ada di data latih.
 JOB_TITLES = [
     "Data Scientist", "Data Engineer", "Data Analyst", "Software Engineer",
     "Machine Learning Engineer", "AI Engineer", "Research Scientist",
     "Analytics Engineer", "Business Intelligence Analyst", "Data Architect",
-    "Engineer", "Manager", "Other",
+    "Engineer", "Manager"
 ]
 COUNTRIES = {
     "Amerika Serikat": "US", "Inggris": "GB", "Kanada": "CA", "Jerman": "DE",
     "Prancis": "FR", "Spanyol": "ES", "Belanda": "NL", "India": "IN",
     "Australia": "AU", "Singapura": "SG", "Indonesia": "ID", "Jepang": "JP",
-    "Brasil": "BR", "Lainnya": "Other",
+    "Brasil": "BR"
 }
 
 # ----------------------------------------------------------------- tampilan
@@ -177,6 +176,7 @@ if kirim:
             "Hasil bisa berbeda untuk kombinasi yang jarang muncul di data."
         )
         with st.expander("Lihat data yang dikirim ke model"):
+            st.caption("Pilihanmu diterjemahkan ke kode dataset, misalnya Mid menjadi MI dan Amerika Serikat menjadi US.")
             st.dataframe(data, hide_index=True)
 
 st.divider()

@@ -22,7 +22,8 @@ Aplikasinya bisa digunakan oleh pencari kerja sebagai gambaran kisaran gaji, dan
 
 ```
 Dataset mentah (151.445 baris)
-    - hapus duplikat dan kolom yang bocor ke target (71.913 baris)
+    - hapus duplikat (71.913 baris), lalu kolom bocoran target tidak dipakai sebagai fitur
+    - salary, salary_currency, salary_outlier_flag tidak dipakai sebagai fitur (mencegah kebocoran target)
     - tambah fitur baru: is_us_company, same_country
     - ubah target: log1p(salary_in_usd)
     - pre-processing (ordinal, one-hot, scaling)
@@ -34,7 +35,7 @@ Dataset mentah (151.445 baris)
 ## Dataset
 
 - **Sumber:** aijobs.net (https://aijobs.net/salaries/), lisensi CC0. Salinannya juga ada di Kaggle (unggahan Debayan Bandyopadhyay).
-**Ukuran:** 151.445 baris mentah. Setelah 79.532 baris duplikat dihapus, tersisa 71.913 baris. File bersihnya ada di `ai_jobs_salaries_clean.csv` (17 kolom: 11 kolom asli ditambah 6 kolom bantu untuk analisis EDA, yaitu `experience_level_label`, `employment_type_label`, `work_mode`, `salary_outlier_flag`, `role_family`, `isco_group_hint`).
+- **Ukuran:** 151.445 baris mentah. Setelah 79.532 baris duplikat dihapus, tersisa 71.913 baris. File bersihnya ada di `ai_jobs_salaries_clean.csv` (17 kolom: 11 kolom asli ditambah 6 kolom bantu untuk analisis EDA, yaitu `experience_level_label`, `employment_type_label`, `work_mode`, `salary_outlier_flag`, `role_family`, `isco_group_hint`).
 - **Target:** `salary_in_usd`, rentang $15.000 sampai $800.000, rata-rata $151.161, median $138.750, skewness 1,48 (miring ke kanan).
 
 ## Fitur yang dipakai model
@@ -73,7 +74,6 @@ HistGradientBoosting paling baik dan disimpan sebagai `model.pkl`, namun selisih
 
 - R² di atas dihitung pada skala log. Jika dihitung di skala USD, nilainya sekitar 0,27. Model menangkap sebagian pola, namun masih jauh dari akurat.
 - Data tidak seimbang: 83,6% perusahaan ada di US, 91,7% baris berasal dari 2024 sampai 2025, 97,5% perusahaan berukuran M, dan 99% kontrak full-time. Perkiraan untuk profil di luar kelompok itu kurang bisa diandalkan. Misalnya Indonesia, yang hanya memiliki 5 baris.
-- Pilihan "Other" di aplikasi tidak ada di data latih, sehingga hasilnya tidak memiliki makna.
 - Tidak ada fitur seperti skill atau industri, padahal keduanya jelas memengaruhi gaji.
 
 ## Struktur Folder
